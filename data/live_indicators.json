@@ -1,142 +1,121 @@
 {
-  "updated_at": "2026-11-28T23:31:00.210445+00:00",
+  "updated_at": "2026-11-29T03:57:30.957854+00:00",
   "prices": [
     {
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 59362,
-      "change_24h": -0.71154,
-      "change_7d": -1.6386
+      "price": 59276,
+      "change_24h": -1.08978,
+      "change_7d": -1.1505
     },
     {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 1646.14,
-      "change_24h": -0.71921,
-      "change_7d": -2.3192
+      "price": 1643.07,
+      "change_24h": -1.24486,
+      "change_7d": -2.2965
     },
     {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 551.95,
-      "change_24h": -0.21574,
-      "change_7d": 0.5184
+      "price": 550.77,
+      "change_24h": -0.71685,
+      "change_7d": 0.303
     },
     {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 0.938355,
-      "change_24h": -0.7822,
-      "change_7d": 1.1395
+      "price": 0.93489,
+      "change_24h": -1.50559,
+      "change_7d": 0.6682
     },
     {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 70.57,
-      "change_24h": -1.1659,
-      "change_7d": 0.3299
+      "price": 70.39,
+      "change_24h": -1.88523,
+      "change_7d": 0.3177
     },
     {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 0.299368,
-      "change_24h": -0.42776,
-      "change_7d": -1.9172
+      "price": 0.299093,
+      "change_24h": -0.3643,
+      "change_7d": -1.9743
     }
   ],
   "fng": {
-    "value": 10,
+    "value": 11,
     "classification": "Extreme Fear"
   },
   "mover": {
     "id": "zcash",
     "symbol": "ZEC",
     "name": "Zcash",
-    "price": 715.68,
-    "change_24h": -1.60913,
-    "change_7d": -9.2054
+    "price": 724.41,
+    "change_24h": -3.63412,
+    "change_7d": -6.5768
   },
   "week_mover": {
     "id": "ethereum",
     "symbol": "ETH",
     "name": "Ethereum",
-    "price": 1646.14,
-    "change_24h": -0.71921,
-    "change_7d": -2.3192
+    "price": 1643.07,
+    "change_24h": -1.24486,
+    "change_7d": -2.2965
   },
   "sectors": [
     {
       "label": "RWA",
-      "change_24h": 1.7195314086191622
-    },
-    {
-      "label": "L1",
-      "change_24h": -0.5579738052948815
+      "change_24h": 1.9702291564284922
     },
     {
       "label": "L2",
-      "change_24h": -0.686151585192774
+      "change_24h": -0.8297455460417679
+    },
+    {
+      "label": "L1",
+      "change_24h": -1.244889223934753
     }
   ],
   "stablecoins": {
-    "total_usd": 281716414736.37,
-    "change_7d_pct": -0.4682461669701227
+    "total_usd": 281155872823.8,
+    "change_7d_pct": -0.6515592557755385
   },
   "dominance": {
-    "btc_dominance_pct": 57.713726234585685,
-    "total_market_cap_usd": 2064619523048.9463
+    "btc_dominance_pct": 57.705342501914345,
+    "total_market_cap_usd": 2059664114042.5286
   },
   "leverage": {
-    "funding_rate_pct": 0.00598854961146,
-    "next_funding_time_ms": 1795939200000,
-    "open_interest_usd": 1925451812.9804878
+    "funding_rate_pct": 0.00192384822044,
+    "next_funding_time_ms": 1795968000000,
+    "open_interest_usd": 1943443260.221449
   },
   "defi_tvl": {
-    "total_usd": 67275940206.0,
-    "change_7d_pct": 1.2412366857086952
+    "total_usd": 67249035314.0,
+    "change_7d_pct": -0.8134636023891855
   },
   "network_health": {
-    "hashrate_eh": 1010.5836578962129,
-    "difficulty_change_pct": -5.867255633498736,
+    "hashrate_eh": 996.6300283533997,
+    "difficulty_change_pct": -7.424278384548688,
     "fastest_fee_satvb": 1,
-    "pending_tx_count": 68283
+    "pending_tx_count": 67071
   },
   "liquidations": {
-    "long_liq_usd": 361084.42344000004,
-    "short_liq_usd": 66863.48311,
+    "long_liq_usd": 342599.85982,
+    "short_liq_usd": 6913.51184,
     "event_count": 100,
-    "window_minutes": 320.2878333333333
+    "window_minutes": 456.6204833333333
   },
   "whale_activity": {
     "amounts_btc": [
-      2491.34938423,
-      2491.33590352,
-      1257.52536347,
-      173.37518426,
-      71.85040458,
-      69.3605958,
-      48.53138352,
-      23.01347561,
-      20.00971576,
-      19.9999495,
-      15.07954095,
-      12.23497437,
-      11.99255255,
-      11.67153294,
-      9.06969805,
-      8.05961204,
-      7.41287779,
-      7.19090351,
-      7.1713704,
-      7.04560525,
-      6.31952963,
-      5.19275908
+      7.15354443
     ],
     "sample_size": 1000
   },
