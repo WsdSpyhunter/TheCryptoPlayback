@@ -50,12 +50,16 @@ PAGES = [
     },
 ]
 
-NAMES = {"liquidations.html": "Liquidations", "stablecoin-liquidity.html": "Stablecoin Liquidity", "fear-greed-index.html": "Fear &amp; Greed Index",
+from learn_pages2 import EXTRA, INDICATOR_LEARN  # noqa: E402
+PAGES += EXTRA
+TITLES = {p["slug"]: p["title"] for p in PAGES}
+
+NAMES = {"etf-flow.html": "Bitcoin ETF Flow", "btc-dominance.html": "BTC Dominance", "risk-radar.html": "Risk Radar", "liquidations.html": "Liquidations", "stablecoin-liquidity.html": "Stablecoin Liquidity", "fear-greed-index.html": "Fear &amp; Greed Index",
          "leverage-heat.html": "Leverage Heat", "market-breadth.html": "Market Breadth", "macro-risk.html": "Macro Risk"}
 
 
 def paths():
-    return [f"{DIR}/{p['slug']}.html" for p in PAGES]
+    return ["learn.html"] + [f"{DIR}/{p['slug']}.html" for p in PAGES]
 
 
 def render(p):
@@ -65,9 +69,10 @@ def render(p):
     href, label = p["indicator"]
     live = f'<a class="v2-ind-lab" href="{root}{href}"><span>Live data</span><strong>{label}</strong><em>&rarr;</em></a>'
     chips = "".join(f'<a href="{root}{h}">{NAMES.get(h, h)}</a>' for h in p["related"])
+    more = "".join(f'<a href="{root}{DIR}/{o["slug"]}.html">{escape(o["seo_title"].split("?")[0])}</a>' for o in PAGES if o["slug"] != p["slug"])
     body = f"""<section class="v2-ind-hero" aria-labelledby="learn-h">
   <div class="v2-wrap">
-    <nav class="v2-crumbs" aria-label="Breadcrumb"><a href="{root}index.html">Home</a><span aria-hidden="true">›</span><a href="{root}resources.html">Learn</a><span aria-hidden="true">›</span><span aria-current="page">{escape(p['seo_title'].split('?')[0])}</span></nav>
+    <nav class="v2-crumbs" aria-label="Breadcrumb"><a href="{root}index.html">Home</a><span aria-hidden="true">›</span><a href="{root}learn.html">Learn</a><span aria-hidden="true">›</span><span aria-current="page">{escape(p['seo_title'].split('?')[0])}</span></nav>
     <div class="v2-kicker v2-kicker-brass v2-ind-kicker">{p['kicker']}</div>
     <h1 class="v2-ind-title" id="learn-h">{escape(p['title'])}</h1>
     <p class="v2-arch-sub">{p['intro']}</p>
@@ -79,6 +84,7 @@ def render(p):
     <div class="v2-ind-grid v2-learn-grid">{cards}</div>
     <section class="v2-ind-faq" aria-labelledby="faq-h"><h2 id="faq-h">Common questions</h2><div class="v2-ind-grid">{faq}</div></section>
     <section class="v2-ind-related" aria-labelledby="rel-h"><h2 id="rel-h">Related live indicators</h2><div class="v2-ind-chips">{chips}</div></section>
+    <section class="v2-ind-related" aria-labelledby="more-h"><h2 id="more-h">More explainers</h2><div class="v2-ind-chips">{more}</div><p class="v2-ind-sub"><a href="{root}learn.html">All explainers &rarr;</a></p></section>
     <p class="v2-about-note">This is education, not financial advice.</p>
     <p class="v2-ind-sub"><a class="v2-btn v2-btn-navy" href="{root}index.html#subscribe">Get the Playback free</a></p>
   </div>
@@ -94,11 +100,36 @@ def render(p):
               {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
               {"@type": "ListItem", "position": 2, "name": p["seo_title"].split("?")[0], "item": url}]}]
     ldj = '</script><script type="application/ld+json">'.join(json.dumps(x, separators=(",", ":")) for x in ld)
-    return page(root, f"{p['seo_title']} | The Crypto Playback", body, datetime.now().year, theme="v2",
+    full = next((c for c in (f"{p['seo_title']} | The Crypto Playback", f"{p['seo_title']} | The Playback", p["seo_title"]) if len(c) <= 70), p["seo_title"])
+    return page(root, full, body, datetime.now().year, theme="v2",
                 description=p["desc"], path=f"{DIR}/{p['slug']}.html", og_type="article", jsonld=ldj)
 
 
+def render_hub():
+    cards = "".join(
+        f'<a class="v2-res-card" href="{DIR}/{p["slug"]}.html"><span class="v2-res-top"><span class="v2-res-source">{p["kicker"].replace("Learn · ", "")}</span></span>'
+        f'<h3>{escape(p["title"])}</h3><p>{escape(p["desc"])}</p><span class="v2-res-go">Read &rarr;</span></a>' for p in PAGES)
+    body = f"""<section class="v2-ind-hero" aria-labelledby="learn-h">
+  <div class="v2-wrap">
+    <nav class="v2-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Learn</span></nav>
+    <div class="v2-kicker v2-kicker-brass v2-ind-kicker">Plain-English guides</div>
+    <h1 class="v2-ind-title" id="learn-h">Learn the Crypto Indicators</h1>
+    <p class="v2-arch-sub">Short, jargon-free explanations of the measures we track, what they say, and what they cannot say. Each one links to the live reading.</p>
+  </div>
+</section>
+<section class="v2-section v2-ind-body"><div class="v2-wrap"><div class="v2-res-grid">{cards}</div>
+  <p class="v2-about-note">Education, not financial advice.</p>
+  <p class="v2-ind-sub"><a class="v2-btn v2-btn-navy" href="index.html#subscribe">Get the Playback free</a></p></div></section>"""
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Learn the Crypto Indicators", "url": f"{SITE_URL}/learn.html",
+          "hasPart": [{"@type": "Article", "headline": p["title"], "url": f"{SITE_URL}/{DIR}/{p['slug']}.html"} for p in PAGES]}
+    return page("", "Learn Crypto Indicators: Plain-English Guides | The Playback", body, datetime.now().year, theme="v2",
+                description="Plain-English guides to funding rates, liquidations, the Fear & Greed Index, golden crosses, ETF flows, stablecoin supply and market breadth.",
+                path="learn.html", jsonld=json.dumps(ld, separators=(",", ":")))
+
+
 def build():
+    with open(os.path.join(ROOT, "learn.html"), "w") as f:
+        f.write(render_hub())
     os.makedirs(os.path.join(ROOT, DIR), exist_ok=True)
     for p in PAGES:
         with open(os.path.join(ROOT, DIR, f"{p['slug']}.html"), "w") as f:

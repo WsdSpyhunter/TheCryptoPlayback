@@ -163,9 +163,14 @@ def sitemap_html(entries, indicators, year):
         return (f'<section class="v2-ind-related"><h2>{title}</h2><ul class="v2-sitemap-list">'
                 + "".join(f'<li><a href="{h}">{escape(t)}</a></li>' for h, t in links) + "</ul></section>")
     main = [("index.html", "Home: live dashboard"), ("playback-lab.html", "The Playback Lab"), ("archive.html", "Newsletter archive"),
-            ("resources.html", "Resources"), ("about.html", "About"), ("terms.html", "Terms of Use"), ("index.html#subscribe", "Subscribe free"),
+            ("learn.html", "Learn: plain-English guides"), ("resources.html", "Resources"), ("about.html", "About"), ("terms.html", "Terms of Use"), ("index.html#subscribe", "Subscribe free"),
             ("feed.xml", "RSS feed")]
     lab = [(f"playback-lab.html#{a}", t) for a, t in LAB_SECTIONS]
+    try:
+        import learn
+        guides = [(f"learn/{p['slug']}.html", p["title"]) for p in learn.PAGES]
+    except Exception:
+        guides = []
     ind = [(i["page"], _plain(i["page_title"])) for i in indicators]
     seen, posts = set(), []
     for e in entries:
@@ -182,7 +187,7 @@ def sitemap_html(entries, indicators, year):
   </div>
 </section>
 <section class="v2-section v2-ind-body"><div class="v2-wrap v2-sitemap">
-  {block("Main pages", main)}{block("Playback Lab", lab)}{block("Live indicators", ind)}{block("Newsletter issues", posts)}
+  {block("Main pages", main)}{block("Playback Lab", lab)}{block("Live indicators", ind)}{block("Learn", guides)}{block("Newsletter issues", posts)}
 </div></section>"""
     return page("", "Site Map | The Crypto Playback", body, year, theme="v2",
                 description="Every page on The Crypto Playback: the live dashboard, Playback Lab, all live indicators and every newsletter issue.",

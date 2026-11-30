@@ -12,6 +12,7 @@ from partials import page, SITE_URL
 import v2_ui as ui
 from home_v2 import LAB_LINKS, indicator_footer_links
 from indicator_seo import SEO
+from learn_pages2 import INDICATOR_LEARN
 
 LAB_NAMES = {"pressure": "Institutional Positioning", "unwind": "Crowded Unwind Risk", "stables": "Stablecoin Flows"}
 
@@ -38,6 +39,10 @@ def render(ind, history_rows, refresh_note, all_inds):
     lab = LAB_LINKS.get(ind["id"])
     lab_html = (f'<a class="v2-ind-lab" href="playback-lab.html#{lab}"><span>Go deeper</span><strong>See the {LAB_NAMES[lab]} reading in the Playback Lab</strong>'
                 f'<em>&rarr;</em></a>') if lab else ""
+    ls = INDICATOR_LEARN.get(ind["id"])
+    if ls:
+        from learn import TITLES
+        lab_html += (f'<a class="v2-ind-lab" href="learn/{ls}.html"><span>Learn</span><strong>{TITLES[ls]}</strong><em>&rarr;</em></a>')
     chips = "".join(f'<a href="{o["page"]}">{ui.strip_emoji(o["card_label"])}</a>' for o in all_inds if o["id"] != ind["id"])
     related = (f'<section class="v2-ind-related" aria-labelledby="rel-h"><h2 id="rel-h">More live indicators</h2><div class="v2-ind-chips">{chips}</div></section>')
     first = _plain(sections[0][1]) if sections else ""

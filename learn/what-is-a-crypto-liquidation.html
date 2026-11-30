@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is a Crypto Liquidation? Plain-English Guide | The Playback</title>
+<meta name="description" content="What a crypto liquidation is, how leverage leads to forced closeouts, the difference between long and short liquidations, and what big liquidation...">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://cryptoplayback.com/learn/what-is-a-crypto-liquidation.html">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:site_name" content="The Crypto Playback">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Is a Crypto Liquidation? Plain-English Guide | The Playback">
+<meta property="og:description" content="What a crypto liquidation is, how leverage leads to forced closeouts, the difference between long and short liquidations, and what big liquidation...">
+<meta property="og:url" content="https://cryptoplayback.com/learn/what-is-a-crypto-liquidation.html">
+<meta property="og:image" content="https://cryptoplayback.com/assets/v2/the-crypto-playback-share-card.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is a Crypto Liquidation? Plain-English Guide | The Playback">
+<meta name="twitter:description" content="What a crypto liquidation is, how leverage leads to forced closeouts, the difference between long and short liquidations, and what big liquidation...">
+<meta name="twitter:image" content="https://cryptoplayback.com/assets/v2/the-crypto-playback-share-card.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v2.css?v=d4a94187d7">
+<link rel="icon" type="image/png" href="../assets/v2/favicon.png?v=ef227f90c5">
+<link rel="apple-touch-icon" href="../assets/v2/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="The Crypto Playback" href="https://cryptoplayback.com/feed.xml">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"headline":"What Is a Crypto Liquidation? A Plain-English Guide","description":"What a crypto liquidation is, how leverage leads to forced closeouts, the difference between long and short liquidations, and what big liquidation numbers tell you.","datePublished":"2026-11-24","dateModified":"2026-11-24","mainEntityOfPage":"https://cryptoplayback.com/learn/what-is-a-crypto-liquidation.html","author":{"@type":"Organization","name":"The Crypto Playback"},"publisher":{"@type":"Organization","name":"The Crypto Playback","logo":{"@type":"ImageObject","url":"https://cryptoplayback.com/assets/v2/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do liquidations cause price moves?","acceptedAnswer":{"@type":"Answer","text":"They can amplify them. A forced closeout is a market order, so a wave of long liquidations adds selling and a wave of short liquidations adds buying, which can extend the move that triggered them."}},{"@type":"Question","name":"What is a liquidation price?","acceptedAnswer":{"@type":"Answer","text":"It is the price at which an exchange automatically closes a leveraged position because the trader's collateral no longer covers the losses. Higher leverage puts it closer to the entry price."}},{"@type":"Question","name":"Is a big liquidation number a buy or sell signal?","acceptedAnswer":{"@type":"Answer","text":"No. It is a record of forced selling or buying that has already happened, not a forecast."}},{"@type":"Question","name":"Can you get liquidated without using leverage?","acceptedAnswer":{"@type":"Answer","text":"Not on a plain spot purchase. Liquidation applies to borrowed or margin positions, such as perpetual futures and margin loans."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cryptoplayback.com/"},{"@type":"ListItem","position":2,"name":"What Is a Crypto Liquidation","item":"https://cryptoplayback.com/learn/what-is-a-crypto-liquidation.html"}]}</script>
+</head>
+<body class="v2">
+<a class="v2-skip" href="#main">Skip to content</a>
+<header class="v2-header">
+  <div class="v2-header-inner">
+    <a class="v2-brand" href="../index.html" aria-label="The Crypto Playback home">
+      <img src="../assets/v2/the-crypto-playback-badge.webp" width="40" height="40" alt="">
+      <img class="v2-brand-word" src="../assets/v2/the-crypto-playback-logo-small.webp" width="800" height="86" alt="The Crypto Playback">
+    </a>
+    <nav class="v2-nav" aria-label="Main"><a href="../index.html#alerts">Indicators</a><a href="../playback-lab.html">Playback Lab</a><a href="../archive.html">Archive</a><a href="../resources.html">Resources</a><a href="../about.html">About</a></nav>
+    <a class="v2-nav-cta" href="../index.html#subscribe">Subscribe free</a>
+  </div>
+</header>
+<main id="main">
+<section class="v2-ind-hero" aria-labelledby="learn-h">
+  <div class="v2-wrap">
+    <nav class="v2-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="../learn.html">Learn</a><span aria-hidden="true">›</span><span aria-current="page">What Is a Crypto Liquidation</span></nav>
+    <div class="v2-kicker v2-kicker-brass v2-ind-kicker">Learn · Derivatives</div>
+    <h1 class="v2-ind-title" id="learn-h">What Is a Crypto Liquidation? A Plain-English Guide</h1>
+    <p class="v2-arch-sub">A liquidation is what happens when an exchange force-closes a leveraged trade because the trader can no longer cover the losses. Big liquidation numbers show how stretched positioning was before a sharp move.</p>
+  </div>
+</section>
+<section class="v2-section v2-ind-body">
+  <div class="v2-wrap">
+    <a class="v2-ind-lab" href="../liquidations.html"><span>Live data</span><strong>See the live Bitcoin liquidations reading</strong><em>&rarr;</em></a>
+    <div class="v2-ind-grid v2-learn-grid"><article class="v2-ind-card"><h2>How leverage leads to liquidation</h2><p>Leverage lets a trader control a position larger than the money they put up. The money they put up is called margin or collateral. If a trader posts $1,000 and opens a $10,000 position, that is 10x leverage.</p><p>The exchange needs the collateral to cover any loss. If price moves against the trader far enough, the collateral is nearly used up. At that point the exchange closes the position automatically, whether the trader wants it closed or not. The price where that happens is the liquidation price. The higher the leverage, the closer that price sits to where the trade started.</p></article><article class="v2-ind-card"><h2>Long and short liquidations</h2><ul><li><strong>Long liquidation:</strong> a trader who bet on a rise is forced out because price fell. Closing a long means selling, so long liquidations add selling pressure.</li><li><strong>Short liquidation:</strong> a trader who bet on a fall is forced out because price rose. Closing a short means buying, so short liquidations add buying pressure. A burst of these is often called a short squeeze.</li></ul></article><article class="v2-ind-card"><h2>Why liquidations can snowball</h2><p>Forced closeouts are market orders, so they push price in the same direction as the move that triggered them. That pushes more traders past their own liquidation prices, which triggers more closeouts. This chain reaction is called a liquidation cascade, and it is why price can move very fast in a short time when leverage is crowded.</p></article><article class="v2-ind-card"><h2>What a big liquidation number tells you</h2><p>A large total on one side tells you that many leveraged traders were leaning the same way and were wrong, at least for now. A balanced or quiet reading tells you there was little forced activity. It describes what already happened. It does not say which way price goes next, and a cascade can end as quickly as it began.</p></article><article class="v2-ind-card"><h2>How we show it</h2><p>The Crypto Playback reads the most recent 100 filled liquidation events for Bitcoin's perpetual swap on OKX and splits their dollar value into long-side and short-side. If one side is 65% or more of the total, it is labeled Dominant. Otherwise it reads Balanced, or Quiet if there were none. Because it is a fixed count of events, the time window stretches in quiet markets and shrinks in busy ones. It covers one exchange, not the whole market, so treat it as a representative sample.</p></article></div>
+    <section class="v2-ind-faq" aria-labelledby="faq-h"><h2 id="faq-h">Common questions</h2><div class="v2-ind-grid"><article class="v2-ind-card"><h3>Do liquidations cause price moves?</h3><p>They can amplify them. A forced closeout is a market order, so a wave of long liquidations adds selling and a wave of short liquidations adds buying, which can extend the move that triggered them.</p></article><article class="v2-ind-card"><h3>What is a liquidation price?</h3><p>It is the price at which an exchange automatically closes a leveraged position because the trader&#x27;s collateral no longer covers the losses. Higher leverage puts it closer to the entry price.</p></article><article class="v2-ind-card"><h3>Is a big liquidation number a buy or sell signal?</h3><p>No. It is a record of forced selling or buying that has already happened, not a forecast.</p></article><article class="v2-ind-card"><h3>Can you get liquidated without using leverage?</h3><p>Not on a plain spot purchase. Liquidation applies to borrowed or margin positions, such as perpetual futures and margin loans.</p></article></div></section>
+    <section class="v2-ind-related" aria-labelledby="rel-h"><h2 id="rel-h">Related live indicators</h2><div class="v2-ind-chips"><a href="../leverage-heat.html">Leverage Heat</a><a href="../fear-greed-index.html">Fear &amp; Greed Index</a><a href="../macro-risk.html">Macro Risk</a></div></section>
+    <section class="v2-ind-related" aria-labelledby="more-h"><h2 id="more-h">More explainers</h2><div class="v2-ind-chips"><a href="../learn/bitcoin-funding-rate.html">What Is the Bitcoin Funding Rate</a><a href="../learn/crypto-fear-and-greed-index.html">Crypto Fear &amp; Greed Index Explained: How to Read It</a><a href="../learn/golden-cross-and-death-cross.html">Golden Cross and Death Cross Explained for Bitcoin</a><a href="../learn/bitcoin-etf-flows.html">What Are Bitcoin ETF Flows</a><a href="../learn/stablecoin-supply.html">Stablecoin Supply Explained: Why It Matters for Crypto</a><a href="../learn/crypto-market-breadth.html">What Is Crypto Market Breadth</a></div><p class="v2-ind-sub"><a href="../learn.html">All explainers &rarr;</a></p></section>
+    <p class="v2-about-note">This is education, not financial advice.</p>
+    <p class="v2-ind-sub"><a class="v2-btn v2-btn-navy" href="../index.html#subscribe">Get the Playback free</a></p>
+  </div>
+</section>
+</main>
+<footer class="v2-footer">
+  <div class="v2-footer-inner">
+    <div class="v2-footer-brand">
+      <img class="v2-footer-badge" src="../assets/v2/the-crypto-playback-badge.webp" width="64" height="64" alt="The Crypto Playback mascot badge" loading="lazy">
+      <img class="v2-footer-word" src="../assets/v2/the-crypto-playback-logo-small.webp" width="800" height="86" alt="The Crypto Playback" loading="lazy">
+    </div>
+    <div class="v2-footer-cols">
+      <div>
+        <h2 class="v2-footer-h">Explore</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../playback-lab.html">Playback Lab</a></li>
+          <li><a href="../archive.html">Newsletter archive</a></li>
+          <li><a href="../learn.html">Learn</a></li>
+          <li><a href="../resources.html">Resources</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../sitemap.html">Site map</a></li>
+          <li><a href="../index.html#subscribe">Subscribe free</a></li>
+        </ul>
+      </div>
+      <div class="v2-footer-issues">
+        <h2 class="v2-footer-h">Latest issues</h2>
+        <ul><li><a href="../posts/2026-11-23-daily.html">Jensen Huang Returns, Bitcoin Catches a Ride on the Coattails</a></li><li><a href="../posts/2026-11-21-weekly.html">Everything Sells Off, Hackers Don't Take a Day Off</a></li><li><a href="../posts/2026-11-20-daily.html">Anthropic Steals the Spotlight, Bitcoin Eats the Spillover</a></li><li><a href="../posts/2026-11-18-daily.html">Fed Shock, Miner Sell-Off, and a Billion-Dollar Plea Deal</a></li><li><a href="../posts/2026-11-16-daily.html">Bitcoin Can't Hold $65K, Everyone Still Keeps Buying</a></li></ul>
+      </div>
+      <div class="v2-footer-ind">
+        <h2 class="v2-footer-h">Live indicators</h2>
+        <ul></ul>
+      </div>
+    </div>
+    <p class="v2-footer-sources"><strong>Sources and timestamps.</strong> Prices: CoinGecko. Indicators: Crypto Playback composite
+    methodology, refreshed automatically every 15 minutes. News: Decrypt, The Block, CoinDesk.</p>
+    <hr class="v2-footer-rule">
+    <p class="v2-footer-disclaimer"><strong>THE CRYPTO PLAYBACK IS NOT FINANCIAL ADVICE.</strong> The material in this newsletter
+    has no regard to any specific investment objectives, financial situation, or particular needs of any reader. It is published
+    solely for informational purposes and is not to be construed as a solicitation, nor does it constitute advice, investment or
+    otherwise. References to third parties are based on information obtained from sources believed to be reliable but are not
+    guaranteed as being accurate. Readers should not regard it as a substitute for the exercise of their own judgment. Our comments
+    are an expression of opinion. While we believe our statements to be true, they always depend on the reliability of our own
+    credible sources. We recommend that you consult a licensed, qualified investment advisor before making any investment decisions.</p>
+    <div class="v2-footer-base">
+      <span>&copy; 2026 The Crypto Playback&trade;. All rights reserved. &middot; <span class="v2-mail" data-u="info" data-d="cryptoplayback.com">info (at) cryptoplayback.com</span></span>
+      <span><a href="../terms.html">Terms of Use</a> &middot; <a href="../index.html#subscribe">Subscribe</a> &middot; <a href="https://cryptoplayback.com/feed.xml">RSS</a></span>
+    </div>
+  </div>
+</footer>
+<script>document.querySelectorAll('.v2-mail').forEach(function(e){var a=e.dataset.u+'@'+e.dataset.d,l=document.createElement('a');l.href='mailto:'+a;l.textContent=a;e.replaceWith(l);});</script>
+</body>
+</html>
