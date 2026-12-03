@@ -147,7 +147,7 @@ def render(post, root, market, entries, footer_links=""):
            "description": _plain(post.get("excerpt", lede)),
            "image": [first_img if (first_img and first_img.startswith("http")) else f"{SITE_URL}/assets/v2/the-crypto-playback-share-card.png"],
            "author": {"@type": "Organization", "name": "The Crypto Playback"},
-           "publisher": {"@type": "Organization", "name": "The Crypto Playback", "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/v2/apple-touch-icon.png"}},
+           "publisher": {"@type": "Organization", "name": "The Crypto Playback", "url": SITE_URL + "/", "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/v2/apple-touch-icon.png"}},
            "mainEntityOfPage": f"{SITE_URL}/posts/{slug}.html"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
@@ -160,4 +160,6 @@ def render(post, root, market, entries, footer_links=""):
         seo_title = plain_title if len(plain_title) <= 70 else plain_title[:67].rsplit(" ", 1)[0] + "..."
     return page(root, seo_title, body, datetime.now().year, theme="v2", indicator_links=footer_links,
                 description=_plain(post.get("excerpt", lede)), path=f"posts/{slug}.html", og_type="article",
-                jsonld=json.dumps(ld, separators=(",", ":")))
+                jsonld=json.dumps(ld, separators=(",", ":")),
+                extra_head=(f'<meta property="article:published_time" content="{date_iso}T12:00:00Z">'
+                            f'<meta property="article:modified_time" content="{date_iso}T12:00:00Z">'))

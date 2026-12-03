@@ -199,7 +199,10 @@ def write_seo_files(entries, indicators, indicator_files, updated=None):
         with open(os.path.join(ROOT, name), "w") as f:
             f.write(text)
     w("sitemap.xml", sitemap_xml(entries, indicator_files, updated))
-    w("sitemap.website.xml", sitemap_xml(entries, indicator_files, updated))   # old address still requested by Search Console; keep it valid
+    # Old address still requested by Search Console. An index that points at sitemap.xml keeps it valid
+    # without listing every page a second time (Ahrefs flags pages that appear in two sitemaps).
+    w("sitemap.website.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+      f'<sitemap><loc>{SITE_URL}/sitemap.xml</loc></sitemap></sitemapindex>\n')
     w("robots.txt", robots_txt())
     w("feed.xml", feed_xml(entries))
     w("llms.txt", llms_txt(indicators))

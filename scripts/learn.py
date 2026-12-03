@@ -93,7 +93,7 @@ def render(p):
     ld = [{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": p["title"], "description": p["desc"],
            "datePublished": PUBLISHED, "dateModified": PUBLISHED, "mainEntityOfPage": url,
            "author": {"@type": "Organization", "name": "The Crypto Playback"},
-           "publisher": {"@type": "Organization", "name": "The Crypto Playback", "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/v2/apple-touch-icon.png"}}},
+           "publisher": {"@type": "Organization", "name": "The Crypto Playback", "url": SITE_URL + "/", "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/v2/apple-touch-icon.png"}}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -102,7 +102,9 @@ def render(p):
     ldj = '</script><script type="application/ld+json">'.join(json.dumps(x, separators=(",", ":")) for x in ld)
     full = next((c for c in (f"{p['seo_title']} | The Crypto Playback", f"{p['seo_title']} | The Playback", p["seo_title"]) if len(c) <= 70), p["seo_title"])
     return page(root, full, body, datetime.now().year, theme="v2",
-                description=p["desc"], path=f"{DIR}/{p['slug']}.html", og_type="article", jsonld=ldj)
+                description=p["desc"], path=f"{DIR}/{p['slug']}.html", og_type="article", jsonld=ldj,
+                extra_head=(f'<meta property="article:published_time" content="{PUBLISHED}T12:00:00Z">'
+                            f'<meta property="article:modified_time" content="{PUBLISHED}T12:00:00Z">'))
 
 
 def render_hub():
