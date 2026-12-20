@@ -1,148 +1,5 @@
 [
   {
-    "updated_at": "2026-10-12T07:52:04.744833+00:00",
-    "prices": [
-      {
-        "id": "bitcoin",
-        "symbol": "BTC",
-        "name": "Bitcoin",
-        "price": 83904,
-        "change_24h": 1.15899,
-        "change_7d": -1.851
-      },
-      {
-        "id": "ethereum",
-        "symbol": "ETH",
-        "name": "Ethereum",
-        "price": 2562.56,
-        "change_24h": 2.48232,
-        "change_7d": -4.9974
-      },
-      {
-        "id": "binancecoin",
-        "symbol": "BNB",
-        "name": "BNB",
-        "price": 754.09,
-        "change_24h": 0.90303,
-        "change_7d": -4.7086
-      },
-      {
-        "id": "ripple",
-        "symbol": "XRP",
-        "name": "XRP",
-        "price": 1.41,
-        "change_24h": 1.38788,
-        "change_7d": -6.1258
-      },
-      {
-        "id": "solana",
-        "symbol": "SOL",
-        "name": "Solana",
-        "price": 112.62,
-        "change_24h": 2.97687,
-        "change_7d": -6.5021
-      },
-      {
-        "id": "tron",
-        "symbol": "TRX",
-        "name": "TRON",
-        "price": 0.331425,
-        "change_24h": 0.38579,
-        "change_7d": -0.9108
-      }
-    ],
-    "fng": {
-      "value": 69,
-      "classification": "Greed"
-    },
-    "mover": {
-      "id": "zcash",
-      "symbol": "ZEC",
-      "name": "Zcash",
-      "price": 1324.46,
-      "change_24h": 8.00031,
-      "change_7d": 0.917
-    },
-    "week_mover": {
-      "id": "solana",
-      "symbol": "SOL",
-      "name": "Solana",
-      "price": 112.62,
-      "change_24h": 2.97687,
-      "change_7d": -6.5021
-    },
-    "sectors": [
-      {
-        "label": "AI",
-        "change_24h": 7.115129932325351
-      },
-      {
-        "label": "DePIN",
-        "change_24h": 5.014464507714381
-      },
-      {
-        "label": "DeFi",
-        "change_24h": 3.641207290399636
-      }
-    ],
-    "stablecoins": {
-      "total_usd": 311106061398.01,
-      "change_7d_pct": -0.2450949400104183
-    },
-    "dominance": {
-      "btc_dominance_pct": 59.5198032774339,
-      "total_market_cap_usd": 2827331959268.1025
-    },
-    "leverage": {
-      "funding_rate_pct": 0.00210753103294,
-      "next_funding_time_ms": 1791820800000,
-      "open_interest_usd": 2465025004.8515096
-    },
-    "defi_tvl": {
-      "total_usd": 92843749662.0,
-      "change_7d_pct": -3.947612045383874
-    },
-    "network_health": {
-      "hashrate_eh": 1005.955664016095,
-      "difficulty_change_pct": 5.037166997552989,
-      "fastest_fee_satvb": 2,
-      "pending_tx_count": 82518
-    },
-    "liquidations": {
-      "long_liq_usd": 82824.08434000002,
-      "short_liq_usd": 463997.03502000007,
-      "event_count": 100,
-      "window_minutes": 147.89401666666666
-    },
-    "whale_activity": {
-      "amounts_btc": [
-        1136.27972945,
-        132.06290481,
-        132.06181288,
-        131.9152556,
-        104.47211288,
-        84.69604182,
-        62.3243645,
-        52.92374135,
-        10.37222412,
-        9.7154759,
-        8.57246308,
-        8.20194879,
-        8.00058923,
-        5.40451875,
-        5.00648299
-      ],
-      "sample_size": 1000
-    },
-    "macro": {
-      "vix": 15.4,
-      "vix_change_pct": 3.774,
-      "dxy": 102.225,
-      "dxy_change_pct": 0.012
-    },
-    "gauge_path": "assets/gauges/live.png"
-  },
-  {
     "updated_at": "2026-10-12T08:21:35.550161+00:00",
     "prices": [
       {
@@ -74728,6 +74585,137 @@
         8.5096079,
         5.50496792,
         5.17805291
+      ],
+      "sample_size": 1000
+    },
+    "macro": {
+      "vix": 17.39,
+      "vix_change_pct": -14.671,
+      "dxy": 106.441,
+      "dxy_change_pct": 0.14
+    },
+    "gauge_path": "assets/gauges/live.png"
+  },
+  {
+    "updated_at": "2026-12-20T18:55:41.702995+00:00",
+    "prices": [
+      {
+        "id": "bitcoin",
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "price": 46878,
+        "change_24h": 0.07668,
+        "change_7d": -1.9842
+      },
+      {
+        "id": "ethereum",
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "price": 1551.81,
+        "change_24h": 0.61971,
+        "change_7d": 5.3569
+      },
+      {
+        "id": "binancecoin",
+        "symbol": "BNB",
+        "name": "BNB",
+        "price": 453.5,
+        "change_24h": 0.5214,
+        "change_7d": 0.6096
+      },
+      {
+        "id": "ripple",
+        "symbol": "XRP",
+        "name": "XRP",
+        "price": 0.789867,
+        "change_24h": 0.12317,
+        "change_7d": 0.4532
+      },
+      {
+        "id": "solana",
+        "symbol": "SOL",
+        "name": "Solana",
+        "price": 60.36,
+        "change_24h": 1.23771,
+        "change_7d": 4.6149
+      },
+      {
+        "id": "tron",
+        "symbol": "TRX",
+        "name": "TRON",
+        "price": 0.281035,
+        "change_24h": -0.77937,
+        "change_7d": 1.6803
+      }
+    ],
+    "fng": {
+      "value": 13,
+      "classification": "Extreme Fear"
+    },
+    "mover": {
+      "id": "hyperliquid",
+      "symbol": "HYPE",
+      "name": "Hyperliquid",
+      "price": 66.77,
+      "change_24h": 1.47558,
+      "change_7d": 9.1081
+    },
+    "week_mover": {
+      "id": "ethereum",
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "price": 1551.81,
+      "change_24h": 0.61971,
+      "change_7d": 5.3569
+    },
+    "sectors": [
+      {
+        "label": "RWA",
+        "change_24h": 1.4978640732210173
+      },
+      {
+        "label": "L2",
+        "change_24h": 0.7800494119816921
+      },
+      {
+        "label": "AI",
+        "change_24h": 0.29731851716217417
+      }
+    ],
+    "stablecoins": {
+      "total_usd": 279386645016.29,
+      "change_7d_pct": -0.7340451983673125
+    },
+    "dominance": {
+      "btc_dominance_pct": 54.29256160424283,
+      "total_market_cap_usd": 1738788559469.079
+    },
+    "leverage": {
+      "funding_rate_pct": 0.00418095172661,
+      "next_funding_time_ms": 1797840000000,
+      "open_interest_usd": 1437435899.6936448
+    },
+    "defi_tvl": {
+      "total_usd": 59808492473.0,
+      "change_7d_pct": 0.5947384137846343
+    },
+    "network_health": {
+      "hashrate_eh": 915.9886328182042,
+      "difficulty_change_pct": -2.364636302132217,
+      "fastest_fee_satvb": 1,
+      "pending_tx_count": 105017
+    },
+    "liquidations": {
+      "long_liq_usd": 1246.1246899999999,
+      "short_liq_usd": 770650.1971800003,
+      "event_count": 100,
+      "window_minutes": 114.63696666666667
+    },
+    "whale_activity": {
+      "amounts_btc": [
+        36.79200731,
+        16.44884458,
+        9.84941939
       ],
       "sample_size": 1000
     },
