@@ -96,6 +96,11 @@ def refresh():
     history = history[-MAX_HISTORY_ENTRIES:]
     with open(LIVE_HISTORY_FILE, "w") as f:
         json.dump(history, f, indent=2)
+    try:    # one Risk Radar reading per day, kept after the rolling log drops it
+        import risk_history
+        risk_history.save(history)
+    except Exception as exc:    # noqa: BLE001
+        print(f"risk history skipped: {exc}")
 
     entries = load_index()
     try:    # daily Signal Confluence log (track record); never allowed to break the refresh

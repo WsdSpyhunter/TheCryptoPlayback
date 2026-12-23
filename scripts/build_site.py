@@ -8,6 +8,7 @@ This script is pure rendering — it does NOT call any AI or fetch any data.
 generate_daily.py and generate_weekly.py call into this after they've
 produced a new post's content.
 """
+import risk_history
 import json
 import math
 import os
@@ -1063,6 +1064,8 @@ def _build_indicator_registry(dashboard, gauge_src):
                 "It's a temperature check on current conditions, not a forecast of what happens next."),
             "page_title": "Risk Radar",
             "page_hero_html": _badge_visual(signals["risk_level"].upper(), f'pulse-risk-{signals["risk_level"]}', "hero"),
+            "page_context": risk_history.context_line(fng["value"], signals["avg_abs_change"]),
+            "page_top_html": risk_history.section_html(load_indicator_history(), fng["value"], signals["avg_abs_change"]),
             "page_sections": [
                 ("What It Measures", "<p>A simple read on how turbulent current market conditions are "
                  "&mdash; Low, Moderate, or Elevated.</p>"),
