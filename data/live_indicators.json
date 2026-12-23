@@ -1,87 +1,87 @@
 {
-  "updated_at": "2026-12-22T20:29:47.647571+00:00",
+  "updated_at": "2026-12-23T00:42:26.917526+00:00",
   "prices": [
     {
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 46110,
-      "change_24h": 3.44757,
-      "change_7d": 0.202
+      "price": 47414,
+      "change_24h": 5.41765,
+      "change_7d": 6.6171
     },
     {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 1493.24,
-      "change_24h": 2.12985,
-      "change_7d": 5.7179
+      "price": 1526.13,
+      "change_24h": 2.72334,
+      "change_7d": 10.2916
     },
     {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 448.81,
-      "change_24h": 2.90966,
-      "change_7d": 2.1746
+      "price": 455.98,
+      "change_24h": 3.50569,
+      "change_7d": 5.6451
     },
     {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 0.755304,
-      "change_24h": 1.37042,
-      "change_7d": -0.8253
+      "price": 0.769427,
+      "change_24h": 2.1602,
+      "change_7d": 3.6347
     },
     {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 58.62,
-      "change_24h": 3.19966,
-      "change_7d": 3.7224
+      "price": 59.49,
+      "change_24h": 2.41577,
+      "change_7d": 8.3666
     },
     {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 0.279375,
-      "change_24h": 0.15288,
-      "change_7d": -0.0488
+      "price": 0.283168,
+      "change_24h": 2.26802,
+      "change_7d": 1.0966
     }
   ],
   "fng": {
-    "value": 12,
+    "value": 10,
     "classification": "Extreme Fear"
   },
   "mover": {
     "id": "zcash",
     "symbol": "ZEC",
     "name": "Zcash",
-    "price": 698.19,
-    "change_24h": 13.99318,
-    "change_7d": 4.8873
+    "price": 763.46,
+    "change_24h": 24.87202,
+    "change_7d": 24.6342
   },
   "week_mover": {
     "id": "ethereum",
     "symbol": "ETH",
     "name": "Ethereum",
-    "price": 1493.24,
-    "change_24h": 2.12985,
-    "change_7d": 5.7179
+    "price": 1526.13,
+    "change_24h": 2.72334,
+    "change_7d": 10.2916
   },
   "sectors": [
     {
       "label": "L1",
-      "change_24h": 1.3284423924244058
+      "change_24h": 4.967782072731959
     },
     {
       "label": "Memecoins",
-      "change_24h": 1.2984856049101756
+      "change_24h": 3.8564695538721216
     },
     {
       "label": "L2",
-      "change_24h": 0.20392912487090012
+      "change_24h": 3.150572321891422
     }
   ],
   "stablecoins": {
@@ -89,75 +89,47 @@
     "change_7d_pct": -0.675914227318089
   },
   "dominance": {
-    "btc_dominance_pct": 53.50911521119217,
-    "total_market_cap_usd": 1750483522474.1506
+    "btc_dominance_pct": 53.8545808945862,
+    "total_market_cap_usd": 1761536369728.0886
   },
   "leverage": {
-    "funding_rate_pct": 0.00651698961988,
-    "next_funding_time_ms": 1798012800000,
-    "open_interest_usd": 1431288002.2763762
+    "funding_rate_pct": 0.01,
+    "next_funding_time_ms": 1798041600000,
+    "open_interest_usd": 1481538003.4072564
   },
   "defi_tvl": {
-    "total_usd": 58105660995.0,
-    "change_7d_pct": 2.292950267355742
+    "total_usd": 60279675917.0,
+    "change_7d_pct": 6.120226241649738
   },
   "network_health": {
-    "hashrate_eh": 869.9389654122837,
-    "difficulty_change_pct": -4.825112304392897,
+    "hashrate_eh": 871.4081318710854,
+    "difficulty_change_pct": -4.309937393578789,
     "fastest_fee_satvb": 1,
-    "pending_tx_count": 91398
+    "pending_tx_count": 80469
   },
   "liquidations": {
-    "long_liq_usd": 0.0,
-    "short_liq_usd": 841327.7544099999,
+    "long_liq_usd": 2190405.9244999997,
+    "short_liq_usd": 7227.987360000001,
     "event_count": 100,
-    "window_minutes": 0.51655
+    "window_minutes": 18.785133333333334
   },
   "whale_activity": {
     "amounts_btc": [
-      1000.4996997,
-      500.49983032,
-      159.99993855,
-      128.96092822,
-      105.44327052,
-      78.1011534,
-      60.62665875,
-      52.33605793,
-      51.22145616,
-      46.18840874,
-      39.69711415,
-      34.43587866,
-      33.9999577,
-      33.53618747,
-      27.4751343,
-      27.26201976,
-      23.72998938,
-      19.82154786,
-      18.40567825,
-      15.8999295,
-      14.97158357,
-      11.9098689,
-      11.78771539,
-      11.76130634,
-      11.07019822,
-      11.05298111,
-      8.9630928,
-      8.75631415,
-      8.0955059,
-      7.53169617,
-      7.49972622,
-      7.49661885,
-      5.98213286,
-      5.49011793,
-      5.15973361
+      2145.45969703,
+      1129.60703048,
+      219.25522249,
+      109.91881398,
+      31.72875815,
+      8.69999386,
+      6.98713977
     ],
     "sample_size": 1000
   },
   "macro": {
-    "vix": 17.64,
-    "vix_change_pct": 3.767,
-    "dxy": 106.117,
-    "dxy_change_pct": -0.037
+    "vix": 17.35,
+    "vix_change_pct": 2.059,
+    "dxy": 106.126,
+    "dxy_change_pct": 0.016
   },
   "gauge_path": "assets/gauges/live.png"
 }
