@@ -966,3 +966,15 @@ body.v2 { overflow-x: clip; }
 
 /* Indicator page heading: icon sits beside the h1 instead of inside it */
 .v2-ind-h1 { margin: 0; font: inherit; color: inherit; line-height: inherit; }
+
+/* Fear & Greed: today in context, and the buy-signal study */
+.v2-ind-context { margin: 16px auto 0; max-width: 640px; padding: 0 16px; font-size: 18px; font-weight: 500; color: var(--ivory); }
+.v2-ind-study { margin-top: 22px; }
+.v2-ind-study p + .v2-ind-tablewrap, .v2-ind-study .v2-ind-tablewrap + .v2-ind-tablewrap { margin-top: 18px; }
+.v2-ind-study .v2-ind-tablewrap + p { margin-top: 18px; }
+.v2-ind-study p.v2-ind-note { margin-top: 12px; font-size: 13px; }
+.v2-ind-tablewrap { overflow-x: auto; }
+.v2-ind-table { width: 100%; border-collapse: collapse; font-size: 15px; color: var(--text); }
+.v2-ind-table caption { text-align: left; font-weight: 600; color: var(--navy); padding-bottom: 6px; }
+.v2-ind-table th, .v2-ind-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.v2-ind-table tbody th { text-align: left; font-weight: 500; }

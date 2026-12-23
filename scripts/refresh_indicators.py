@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 
 from fetch_prices import get_top_prices, TICKER_COINS, MOVER_POOL
 from fetch_sentiment import get_fear_greed
+from fng_context import get_context as get_fng_context
 from fetch_sectors import get_top_sectors
 from fetch_stablecoins import get_stablecoin_liquidity
 from fetch_dominance import get_btc_dominance
@@ -46,6 +47,7 @@ def refresh():
     coins = get_top_prices(MOVER_POOL)
     prices = coins[:TICKER_COINS]   # the Top 6 Market ticker (and everything else built on it) is unchanged
     fng = get_fear_greed()
+    fng["context"] = get_fng_context()
     sectors = get_top_sectors()
     stablecoins = get_stablecoin_liquidity()
     dominance = get_btc_dominance()

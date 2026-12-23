@@ -10,7 +10,6 @@ SEO = {
         "desc": "Today's crypto Fear & Greed Index, live: the 0-100 sentiment score from Extreme Fear to Extreme Greed, with what each level means. Updated every 15 minutes.",
         "faq": [
             ("What is the crypto Fear & Greed Index?", "It is a 0 to 100 score of overall crypto market sentiment. Low numbers mean Extreme Fear, high numbers mean Extreme Greed, and the middle is Neutral. We show the reading published by Alternative.me and refresh it every 15 minutes."),
-            ("What does Extreme Fear mean?", "It means traders are very cautious or selling. Some people treat extreme readings as a sign the mood has stretched, but the index is a snapshot of sentiment, not a forecast of where price goes next."),
             ("How often does the Fear & Greed Index change?", "The underlying index updates daily. This page checks for a new reading every 15 minutes and keeps a history of recent readings below."),
         ],
     },

@@ -56,12 +56,14 @@ def render(ind, history_rows, refresh_note, all_inds):
         qa = "".join(f'<article class="v2-ind-card"><h3>{q}</h3><p>{a}</p></article>' for q, a in seo["faq"])
         faq_html = (f'<section class="v2-ind-faq" aria-labelledby="faq-h"><h2 id="faq-h">In plain English</h2>'
                     f'<div class="v2-ind-grid">{qa}</div></section>')
+    context = ind.get("page_context")
+    context_html = f'\n    <p class="v2-ind-context">{escape(context)}</p>' if context else ""
     hero = f"""<section class="v2-ind-hero" aria-labelledby="ind-h">
   <div class="v2-wrap">
     <nav class="v2-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="index.html#alerts">Indicators</a><span aria-hidden="true">›</span><span aria-current="page">{title}</span></nav>
     <div class="v2-kicker v2-kicker-brass v2-ind-kicker">Live indicator · refreshed automatically</div>
     <div class="v2-ind-title v2-ind-titlewrap"><span class="v2-ind-icon" aria-hidden="true">{ui.icon(ind['id'], 40)}</span><h1 class="v2-ind-h1" id="ind-h">{title}</h1></div>
-    <div class="v2-ind-value">{ind['page_hero_html']}</div>
+    <div class="v2-ind-value">{ind['page_hero_html']}</div>{context_html}
     <p class="v2-ind-updated">Last updated {ind['last_updated_display']}</p>
   </div>
 </section>"""
@@ -69,6 +71,7 @@ def render(ind, history_rows, refresh_note, all_inds):
 <section class="v2-section v2-ind-body">
   <div class="v2-wrap">
     <div class="v2-ind-grid">{cards}</div>
+    {ind.get('page_extra_html', '')}
     {lab_html}
     {faq_html}
     {history}

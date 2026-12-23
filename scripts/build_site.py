@@ -847,6 +847,31 @@ def _sector_list_visual(sectors, context):
     return f'<div class="pulse-sector-list{extra_class}">{rows}</div>'
 
 
+def _fng_table(caption, rows):
+    head = "".join(f'<th scope="col">{h}</th>' for h in ("30 days", "90 days", "180 days", "1 year"))
+    body = "".join(f'<tr><th scope="row">{label}</th>' + "".join(f"<td>{v}</td>" for v in vals) + "</tr>" for label, vals in rows)
+    return (f'<div class="v2-ind-tablewrap"><table class="v2-ind-table"><caption>{caption}</caption>'
+            f'<thead><tr><td></td>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+
+
+# A fixed study, not a live figure: the "data through" dates in the note must change if it is rerun.
+FNG_BUY_SIGNAL_HTML = (
+    '<section class="v2-ind-card v2-ind-study" aria-labelledby="study-h"><h2 id="study-h">Is Extreme Fear a buy signal?</h2>'
+    "<p>On its own, it has not been a reliable one. We compared Bitcoin's price on every day since February 2018 "
+    "with its price later. Over one month, Extreme Fear days did slightly better than average. From three months "
+    "to a year, they did worse.</p>"
+    + _fng_table("How often Bitcoin was higher later", (
+        ("After any day", ("54%", "54%", "57%", "64%")),
+        ("After an Extreme Fear day", ("60%", "46%", "47%", "58%"))))
+    + _fng_table("Typical (median) price change", (
+        ("After any day", ("+1.3%", "+3.1%", "+12.7%", "+39.6%")),
+        ("After an Extreme Fear day", ("+1.9%", "&minus;3.8%", "&minus;4.2%", "+30.7%"))))
+    + "<p>The range is wide: one year after an Extreme Fear day, results ran from a 69% loss to a gain of more than "
+    "1,000%. Neighbouring days overlap, so these are not thousands of independent tests.</p>"
+    '<p class="v2-ind-note">Index: Alternative.me, February 2018 to December 23, 2026. Price: Blockchain.com daily '
+    "market price through December 9, 2026. Past results do not predict future prices. Not financial advice.</p></section>")
+
+
 def _build_indicator_registry(dashboard, gauge_src):
     """The single source of truth for every real indicator - one list,
     built once, consumed four ways (Alerts & Indicators cards, Signal
@@ -915,30 +940,24 @@ def _build_indicator_registry(dashboard, gauge_src):
             "explainer_text": (
                 "A 0&ndash;100 read on overall market mood, from Extreme Fear to Extreme Greed. "
                 "Calculated daily from real volatility, momentum, and social data, not opinion. "
-                "Extremes often line up with emotional turning points, not rational ones."),
+                "It measures mood, not where price goes next."),
             "page_title": "Fear &amp; Greed Index",
             "page_hero_html": _value_visual(
                 fng["value"], fng["classification"], fng_color, "hero",
                 prefix_html=f'<img class="indicator-gauge" src="{gauge_src}" alt="Fear and Greed gauge">'),
+            "page_context": fng.get("context", ""),
             "page_sections": [
-                ("What It Measures", "<p>Overall crypto market sentiment on a 0&ndash;100 scale, from Extreme "
-                 "Fear to Extreme Greed.</p>"),
-                ("How It's Calculated", "<p>Pulled directly from Alternative.me's Crypto Fear &amp; Greed "
-                 "Index, which blends volatility, market momentum and volume, social media activity, market "
-                 "dominance, and search trends into a single score. We don't calculate this ourselves &mdash; "
-                 "we display their published reading as of each issue.</p>"),
+                ("How It's Calculated", "<p>Alternative.me's Crypto Fear &amp; Greed Index blends volatility, market "
+                 "momentum and volume, social media activity, market dominance and search trends into one 0&ndash;100 "
+                 "score. We don't calculate it: we show their published reading (api.alternative.me/fng), checked "
+                 "every 15 minutes.</p>"),
                 ("What Each Level Means", "<p><strong>0&ndash;24, Extreme Fear:</strong> investors are very worried and "
                  "selling pressure is high. <strong>25&ndash;49, Fear:</strong> caution outweighs confidence. "
                  "<strong>50, Neutral:</strong> neither side is in control. <strong>51&ndash;74, Greed:</strong> "
                  "buyers are confident and chasing gains. <strong>75&ndash;100, Extreme Greed:</strong> optimism is "
-                 "stretched, so markets can be overheated. These are the bands Alternative.me publishes; they describe "
-                 "mood, not what price does next.</p>"),
-                ("Why It Matters", "<p>Extreme readings often &mdash; not always &mdash; line up with "
-                 "emotional turning points: extreme fear near local bottoms, extreme greed near local tops. "
-                 "It's a sentiment gauge, not a price prediction.</p>"),
-                ("Data Source &amp; Update Frequency", "<p>Alternative.me Crypto Fear &amp; Greed Index "
-                 "(api.alternative.me/fng). Refreshed automatically every 15 minutes.</p>"),
+                 "stretched, so markets can be overheated.</p>"),
             ],
+            "page_extra_html": FNG_BUY_SIGNAL_HTML,
             "history_formatter": lambda row: f"{row['fng']['value']} {row['fng']['classification']}",
         },
         {
