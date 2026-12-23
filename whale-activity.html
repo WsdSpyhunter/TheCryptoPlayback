@@ -52,6 +52,7 @@
 </section>
 <section class="v2-section v2-ind-body">
   <div class="v2-wrap">
+    
     <div class="v2-ind-grid"><article class="v2-ind-card"><h2>What It Measures</h2><p>How many individual Bitcoin transactions moving $1,000,000 or more showed up in a recent sample of network activity.</p></article><article class="v2-ind-card"><h2>How It's Calculated</h2><p>Sampled from the most recent 1,000 unconfirmed (mempool) transactions via blockchain.info's public API. Each transaction's total output value (in BTC, converted to USD at the current price) is checked against the $1M threshold. 0 qualifying transfers reads Quiet, 1&ndash;4 reads Active, 5+ reads Elevated.</p></article><article class="v2-ind-card"><h2>An Honest Note On Coverage</h2><p>Total output value is a standard but approximate proxy for "amount moved" - it can overcount slightly since change outputs returning coins to the sender are included too, and it can't distinguish a whale accumulating from an exchange shuffling coins between its own wallets. Treat this as a size signal, not an intent signal.</p></article><article class="v2-ind-card"><h2>Why It Matters</h2><p>Large transactions are worth knowing about even without knowing their intent - a cluster of them often precedes or accompanies periods of higher volatility.</p></article><article class="v2-ind-card"><h2>Data Source &amp; Update Frequency</h2><p>blockchain.info's free public API, no key required. Refreshed automatically every 15 minutes.</p></article></div>
     
     
