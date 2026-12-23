@@ -246,6 +246,35 @@ def ingest_and_store():
     return store
 
 
+def _bigger_picture(dated_rows, observations):
+    """Longer-run totals over EVERY stored day (not the capped `history`)."""
+    rows = dated_rows[::-1]  # oldest first
+    runs = []  # [sign, days, first_date, last_date, total]
+    for date, flow in rows:
+        sign = 1 if flow > 0 else (-1 if flow < 0 else 0)
+        if runs and runs[-1][0] == sign:
+            runs[-1][1] += 1
+            runs[-1][3] = date
+            runs[-1][4] += flow
+        else:
+            runs.append([sign, 1, date, date, flow])
+    windows = [(n, sum((f for _, f in dated_rows[:n]), Decimal("0")), sum(1 for _, f in dated_rows[:n] if f > 0))
+               for n in (7, 30) if len(rows) > n]
+    cums = [(_dec(observations[d].get("cum_net_inflow_usd")), d) for d, _ in rows]
+    cums = [(c, d) for c, d in cums if c is not None]
+    return {
+        "first_date": rows[0][0],
+        "days": len(rows),
+        "total_usd": sum((f for _, f in rows), Decimal("0")),
+        "inflow_days": sum(1 for _, f in rows if f > 0),
+        "windows": windows,
+        "longest_in": max((r for r in runs if r[0] == 1), key=lambda r: r[1], default=None),
+        "longest_out": max((r for r in runs if r[0] == -1), key=lambda r: r[1], default=None),
+        "lifetime_usd": _dec(observations[rows[-1][0]].get("cum_net_inflow_usd")),
+        "peak": max(cums) if cums else None,
+    }
+
+
 def compute_indicator(store, as_of=None):
     """Everything the homepage/indicator page needs, computed from stored
     observations - streak, cumulative windows, averages, momentum,
@@ -364,6 +393,7 @@ def compute_indicator(store, as_of=None):
         "validation_difference_pct": latest_obs.get("validation_difference_pct"),
         "validation_notes": latest_obs.get("validation_notes"),
         "history": dated_rows[:HISTORY_DAYS],
+        "bigger_picture": _bigger_picture(dated_rows, observations),
     }
 
 

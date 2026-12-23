@@ -70,6 +70,7 @@ def render(ind, history_rows, refresh_note, all_inds):
     body = f"""{hero}
 <section class="v2-section v2-ind-body">
   <div class="v2-wrap">
+    {ind.get('page_top_html', '')}
     <div class="v2-ind-grid">{cards}</div>
     {ind.get('page_extra_html', '')}
     {lab_html}

@@ -872,6 +872,63 @@ FNG_BUY_SIGNAL_HTML = (
     "market price through December 9, 2026. Past results do not predict future prices. Not financial advice.</p></section>")
 
 
+def _etf_day(date_str):
+    """'Oct. 21, 2026' - mixed case, because these dates sit inside sentences."""
+    d = datetime.strptime(date_str, "%Y-%m-%d")
+    month = d.strftime("%b")
+    month = 'Sept' if month == 'Sep' else month
+    return f"{month if month == 'May' else month + '.'} {d.day}, {d.year}"
+
+
+def _etf_money(value):
+    v = abs(float(value))
+    return f"${v/1e9:.1f} billion" if v >= 1e9 else f"${v/1e6:.0f} million"
+
+
+def _etf_net(value):
+    return f"{_etf_money(value)} {'in' if value >= 0 else 'out'}"
+
+
+def _etf_context_line(picture):
+    """One plain sentence under the big number: the last 7 trading days."""
+    for n, total, _ in picture["windows"]:
+        if n == 7:
+            verb = "went into" if total >= 0 else "left"
+            return f"{_etf_money(total)} {verb} the funds over the last 7 trading days."
+    return ""
+
+
+def _etf_bigger_picture_html(picture):
+    """Running totals and longest streaks, rebuilt on every ETF refresh."""
+    rows = [(f"Last {n} trading days", total, up, n) for n, total, up in picture["windows"]]
+    since = _etf_day(picture["first_date"])
+    rows.append((f"Since {since}", picture["total_usd"], picture["inflow_days"], picture["days"]))
+    body = "".join(f'<tr><th scope="row">{label}</th><td>{_etf_net(total)}</td><td>{up} of {n}</td></tr>'
+                   for label, total, up, n in rows)
+    lead = ""
+    if picture["lifetime_usd"] is not None:
+        lead = (f"<p>Since US spot Bitcoin ETFs launched in January 2024, {_etf_money(picture['lifetime_usd'])} "
+                "more has gone into them than has come out.")
+        if picture["peak"] and picture["peak"][0] > picture["lifetime_usd"]:
+            peak, day = picture["peak"]
+            lead += (f" That is down {_etf_money(peak - picture['lifetime_usd'])} from the high in our records, "
+                     f"{_etf_money(peak)} on {_etf_day(day)}")
+        lead = lead.rstrip(".") + ".</p>"
+    streaks = ""
+    for run, word in ((picture["longest_out"], "leaving"), (picture["longest_in"], "coming in")):
+        if run:
+            _, days, start, end, total = run
+            streaks += (f"<li>Longest run of money {word}: <strong>{days} trading days</strong>, "
+                        f"{_etf_day(start)} to {_etf_day(end)} ({_etf_money(total)}).</li>")
+    return ('<section class="v2-ind-card v2-ind-study" aria-labelledby="picture-h">'
+            '<h2 id="picture-h">The bigger picture</h2>' + lead +
+            '<div class="v2-ind-tablewrap"><table class="v2-ind-table"><caption>Net money into or out of the funds</caption>'
+            '<thead><tr><td></td><th scope="col">Net flow</th><th scope="col">Days with inflows</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div><ul>{streaks}</ul>'
+            f'<p class="v2-ind-note">Source: SoSoValue. Our daily records start {since}. '
+            "Flows describe what happened, not where price goes next.</p></section>")
+
+
 def _build_indicator_registry(dashboard, gauge_src):
     """The single source of truth for every real indicator - one list,
     built once, consumed four ways (Alerts & Indicators cards, Signal
@@ -1445,6 +1502,8 @@ def _build_indicator_registry(dashboard, gauge_src):
             "Cross-checked against a second, independent data source before it's shown."),
         "page_title": "Bitcoin ETF Flow",
         "page_hero_html": etf_hero_main,
+        "page_context": _etf_context_line(etf["bigger_picture"]) if etf else "",
+        "page_top_html": _etf_bigger_picture_html(etf["bigger_picture"]) if etf else "",
         "page_sections": [
             ("What It Measures", "<p>The net daily flow of money into or out of US spot Bitcoin ETFs (shares "
              "created/redeemed, valued in USD) &mdash; not a price prediction, a measurement of fund-level "
