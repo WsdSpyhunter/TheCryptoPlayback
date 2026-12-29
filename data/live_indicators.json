@@ -1,53 +1,53 @@
 {
-  "updated_at": "2026-12-29T00:45:33.438222+00:00",
+  "updated_at": "2026-12-29T07:44:53.391294+00:00",
   "prices": [
     {
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 48979,
-      "change_24h": -0.24167,
-      "change_7d": 8.6859
+      "price": 48613,
+      "change_24h": 1.6944,
+      "change_7d": 9.3029
     },
     {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 1571.54,
-      "change_24h": -0.13045,
-      "change_7d": 6.0673
+      "price": 1559.8,
+      "change_24h": 2.09949,
+      "change_7d": 7.6811
     },
     {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 461.64,
-      "change_24h": -0.5106,
-      "change_7d": 4.8081
+      "price": 460.99,
+      "change_24h": 1.8057,
+      "change_7d": 5.7266
     },
     {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 0.770583,
-      "change_24h": -2.13205,
-      "change_7d": 2.4697
+      "price": 0.759865,
+      "change_24h": -0.68024,
+      "change_7d": 3.4379
     },
     {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 59.88,
-      "change_24h": 0.44448,
-      "change_7d": 3.5886
+      "price": 59.77,
+      "change_24h": 2.79162,
+      "change_7d": 5.9332
     },
     {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 0.284369,
-      "change_24h": -0.62633,
-      "change_7d": 2.4028
+      "price": 0.285957,
+      "change_24h": 0.35762,
+      "change_7d": 3.2239
     }
   ],
   "fng": {
@@ -59,70 +59,72 @@
     "id": "zcash",
     "symbol": "ZEC",
     "name": "Zcash",
-    "price": 814.44,
-    "change_24h": 3.27326,
-    "change_7d": 32.5403
+    "price": 815.96,
+    "change_24h": 6.15164,
+    "change_7d": 36.8568
   },
   "week_mover": {
     "id": "bitcoin",
     "symbol": "BTC",
     "name": "Bitcoin",
-    "price": 48979,
-    "change_24h": -0.24167,
-    "change_7d": 8.6859
+    "price": 48613,
+    "change_24h": 1.6944,
+    "change_7d": 9.3029
   },
   "sectors": [
     {
       "label": "RWA",
-      "change_24h": 72.44301867645409
+      "change_24h": 74.74150718280104
     },
     {
       "label": "AI",
-      "change_24h": 0.9922512370736645
+      "change_24h": 4.629130141930001
     },
     {
-      "label": "DeFi",
-      "change_24h": -0.24421955616265623
+      "label": "L2",
+      "change_24h": 2.654398776549064
     }
   ],
   "stablecoins": {
-    "total_usd": 279545159364.18,
-    "change_7d_pct": 0.015819588882957647
+    "total_usd": 279193892619.29,
+    "change_7d_pct": -0.04651981252792682
   },
   "dominance": {
-    "btc_dominance_pct": 54.45390321090442,
-    "total_market_cap_usd": 1805870986629.4976
+    "btc_dominance_pct": 55.258375807671456,
+    "total_market_cap_usd": 1772370184274.451
   },
   "leverage": {
-    "funding_rate_pct": 0.0032613871604000003,
+    "funding_rate_pct": 0.00149906877629,
     "next_funding_time_ms": 1798560000000,
-    "open_interest_usd": 1648249407.146166
+    "open_interest_usd": 1619159232.764506
   },
   "defi_tvl": {
-    "total_usd": 60441990120.0,
-    "change_7d_pct": 1.6201538961989317
+    "total_usd": 60658827691.0,
+    "change_7d_pct": 3.909088222257301
   },
   "network_health": {
-    "hashrate_eh": 894.8144132658506,
-    "difficulty_change_pct": 9.408686939903887,
+    "hashrate_eh": 906.9866900078738,
+    "difficulty_change_pct": 9.206022665897407,
     "fastest_fee_satvb": 1,
-    "pending_tx_count": 176319
+    "pending_tx_count": 173065
   },
   "liquidations": {
-    "long_liq_usd": 0.0,
-    "short_liq_usd": 681177.6509400003,
+    "long_liq_usd": 817045.6174299999,
+    "short_liq_usd": 0.0,
     "event_count": 100,
-    "window_minutes": 18.155416666666667
+    "window_minutes": 12.214016666666666
   },
   "whale_activity": {
-    "amounts_btc": [],
+    "amounts_btc": [
+      13.71326518
+    ],
     "sample_size": 1000
   },
   "macro": {
     "vix": 15.43,
     "vix_change_pct": 4.116,
-    "dxy": 106.422,
-    "dxy_change_pct": 0.021
+    "dxy": 106.442,
+    "dxy_change_pct": 0.039
   },
   "gauge_path": "assets/gauges/live.png"
 }
